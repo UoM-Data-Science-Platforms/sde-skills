@@ -10,56 +10,115 @@ const { items = outcomesData, showFilters = true } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 // Curated summaries and titles for each session based on the retreat agenda & learning objectives
-const SESSION_CONFIG: Record<string, { badge?: string; title?: string; summary: string }> = {
+const SESSION_CONFIG: Record<string, {
+  badge?: string;
+  title?: string;
+  summary: string;
+  slideStart?: number;
+  slidesPdfStart?: number;
+  slidesPdfRange?: string;
+  notesPdfStart?: number;
+  notesPdfRange?: string;
+}> = {
   'Session 1: Introduction to Team Science and the SDE RTP Competency Framework': {
     badge: 'Session 1',
     title: 'Session 1: Introduction to Team Science and the SDE RTP Competency Framework',
-    summary: 'Introduction to the team research model, cross-community collaboration, and using the SDE RTP Competency Framework to identify personal development pathways.'
+    summary: 'Introduction to the team research model, cross-community collaboration, and using the SDE RTP Competency Framework to identify personal development pathways.',
+    slideStart: 32,
+    slidesPdfStart: 32,
+    slidesPdfRange: '32–49',
+    notesPdfStart: 32,
+    notesPdfRange: '32–51'
   },
   'Session 2 — Overview of Trusted Research Environments (TREs and SDEs)': {
     badge: 'Session 2',
     title: 'Session 2: Overview of Trusted Research Environments (TREs and SDEs)',
-    summary: 'Core architectural principles and control points (ingress, analysis, airlock/egress), Five Safes mapping, STRIDE threat modelling, and UK assurance/compliance frameworks.'
+    summary: 'Core architectural principles and control points (ingress, analysis, airlock/egress), Five Safes mapping, STRIDE threat modelling, and UK assurance/compliance frameworks.',
+    slideStart: 52,
+    slidesPdfStart: 50,
+    slidesPdfRange: '50–89',
+    notesPdfStart: 52,
+    notesPdfRange: '52–91'
   },
   'Session 3 — Technical Workshop: Building and Modifying a TRE': {
     badge: 'Session 3',
     title: 'Session 3: Technical Workshop — Building and Modifying a TRE',
-    summary: 'Hands-on practical implementation deploying a mini TRE on Azure, bastion-mediated access, infrastructure modification via Terraform, and secure data movement with AzCopy.'
+    summary: 'Hands-on practical implementation deploying a mini TRE on Azure, bastion-mediated access, infrastructure modification via Terraform, and secure data movement with AzCopy.',
+    slideStart: 96,
+    slidesPdfStart: 94,
+    slidesPdfRange: '94–132',
+    notesPdfStart: 96,
+    notesPdfRange: '96–134'
   },
   'Kubernetes': {
     badge: 'Parallel Session A',
     title: 'Kubernetes',
-    summary: 'Containerised TRE architecture using Kubernetes (k3s), Cilium eBPF network policy enforcement, automated GitOps delivery via ArgoCD, and Keycloak federated SSO.'
+    summary: 'Containerised TRE architecture using Kubernetes (k3s), Cilium eBPF network policy enforcement, automated GitOps delivery via ArgoCD, and Keycloak federated SSO.',
+    slideStart: 135,
+    slidesPdfStart: 133,
+    slidesPdfRange: '133–134',
+    notesPdfStart: 135,
+    notesPdfRange: '135–136'
   },
   '4a - Kubernetes': {
     badge: 'Parallel Session A',
     title: 'Kubernetes',
-    summary: 'Containerised TRE architecture using Kubernetes (k3s), Cilium eBPF network policy enforcement, automated GitOps delivery via ArgoCD, and Keycloak federated SSO.'
+    summary: 'Containerised TRE architecture using Kubernetes (k3s), Cilium eBPF network policy enforcement, automated GitOps delivery via ArgoCD, and Keycloak federated SSO.',
+    slideStart: 135,
+    slidesPdfStart: 133,
+    slidesPdfRange: '133–134',
+    notesPdfStart: 135,
+    notesPdfRange: '135–136'
   },
   'Data Engineering and applyting TREs': {
     badge: 'Parallel Session B',
     title: 'Data Engineering and Applying TREs',
-    summary: 'End-to-end data pipelines in secure settings, covering common data models (OMOP CDM), clinical coding standardisation, linkage, audit trails, and statistical disclosure control.'
+    summary: 'End-to-end data pipelines in secure settings, covering common data models (OMOP CDM), clinical coding standardisation, linkage, audit trails, and statistical disclosure control.',
+    slideStart: 137,
+    slidesPdfStart: 135,
+    slidesPdfRange: '135–193',
+    notesPdfStart: 137,
+    notesPdfRange: '137–195'
   },
   'Data Engineering and Applying TREs': {
     badge: 'Parallel Session B',
     title: 'Data Engineering and Applying TREs',
-    summary: 'End-to-end data pipelines in secure settings, covering common data models (OMOP CDM), clinical coding standardisation, linkage, audit trails, and statistical disclosure control.'
+    summary: 'End-to-end data pipelines in secure settings, covering common data models (OMOP CDM), clinical coding standardisation, linkage, audit trails, and statistical disclosure control.',
+    slideStart: 137,
+    slidesPdfStart: 135,
+    slidesPdfRange: '135–193',
+    notesPdfStart: 137,
+    notesPdfRange: '137–195'
   },
   '4b Data Engineering and applyting TREs': {
     badge: 'Parallel Session B',
     title: 'Data Engineering and Applying TREs',
-    summary: 'End-to-end data pipelines in secure settings, covering common data models (OMOP CDM), clinical coding standardisation, linkage, audit trails, and statistical disclosure control.'
+    summary: 'End-to-end data pipelines in secure settings, covering common data models (OMOP CDM), clinical coding standardisation, linkage, audit trails, and statistical disclosure control.',
+    slideStart: 137,
+    slidesPdfStart: 135,
+    slidesPdfRange: '135–193',
+    notesPdfStart: 137,
+    notesPdfRange: '137–195'
   },
   'The Role of Graphics Processing Units in AI Infrastructure for Health Data Science': {
     badge: 'Parallel Session C',
     title: 'The Role of Graphics Processing Units in AI Infrastructure for Health Data Science',
-    summary: 'Benchmarking CPU vs GPU workloads, evaluating operational cost-efficiency, managing hardware constraints and utilization, and establishing decision rules for AI platforms.'
+    summary: 'Benchmarking CPU vs GPU workloads, evaluating operational cost-efficiency, managing hardware constraints and utilization, and establishing decision rules for AI platforms.',
+    slideStart: 196,
+    slidesPdfStart: 194,
+    slidesPdfRange: '194–287',
+    notesPdfStart: 196,
+    notesPdfRange: '196–291'
   },
   '4c Infrastructure Engineering': {
     badge: 'Parallel Session C',
     title: 'The Role of Graphics Processing Units in AI Infrastructure for Health Data Science',
-    summary: 'Benchmarking CPU vs GPU workloads, evaluating operational cost-efficiency, managing hardware constraints and utilization, and establishing decision rules for AI platforms.'
+    summary: 'Benchmarking CPU vs GPU workloads, evaluating operational cost-efficiency, managing hardware constraints and utilization, and establishing decision rules for AI platforms.',
+    slideStart: 196,
+    slidesPdfStart: 194,
+    slidesPdfRange: '194–287',
+    notesPdfStart: 196,
+    notesPdfRange: '196–291'
   }
 };
 
@@ -115,6 +174,11 @@ const sessionGroups = sortedSessions.map(sessionName => {
     title: meta.title || sessionName,
     badge: meta.badge,
     summary: meta.summary,
+    slideStart: meta.slideStart,
+    slidesPdfStart: meta.slidesPdfStart,
+    slidesPdfRange: meta.slidesPdfRange,
+    notesPdfStart: meta.notesPdfStart,
+    notesPdfRange: meta.notesPdfRange,
     items: sessionItems,
     objectiveGroups,
     proficienciesCount: uniqueProficiencies.length,
@@ -199,6 +263,41 @@ const getStrengthClass = (strength: string) => {
                 <h2 class="session-heading-text">{group.title}</h2>
               </div>
               <p class="session-summary-text">{group.summary}</p>
+              {group.slideStart && (
+                <div class="session-slides-bar">
+                  <button
+                    type="button"
+                    class="session-slide-launch-btn"
+                    data-slide-start={group.slideStart}
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                      <line x1="8" y1="21" x2="16" y2="21" />
+                      <line x1="12" y1="17" x2="12" y2="21" />
+                    </svg>
+                    <span>Launch Slideshow (Slide {group.slideStart})</span>
+                  </button>
+
+                  <div class="session-pdf-refs">
+                    <a
+                      href={`${base}assets/forge-slides/forge_26_slides.pdf#page=${group.slidesPdfStart}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="session-pdf-ref-link"
+                    >
+                      Slides PDF: p. {group.slidesPdfRange}
+                    </a>
+                    <a
+                      href={`${base}assets/forge-slides/forge_26_slides_and_notes.pdf#page=${group.notesPdfStart}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="session-pdf-ref-link"
+                    >
+                      Slides &amp; Notes PDF: p. {group.notesPdfRange}
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -400,6 +499,23 @@ const getStrengthClass = (strength: string) => {
     inlineResetBtn?.addEventListener('click', reset);
     expandAllBtn?.addEventListener('click', expandAll);
     collapseAllBtn?.addEventListener('click', collapseAll);
+
+    document.querySelectorAll('.session-slide-launch-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const slide = Number((btn as HTMLElement).dataset.slideStart);
+        if (Number.isFinite(slide)) {
+          window.dispatchEvent(new CustomEvent('forge-open-slide', { detail: { slide } }));
+        }
+      });
+    });
+
+    document.querySelectorAll('.session-pdf-ref-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+    });
   }
 
   setupSessionCollapsibles();
@@ -883,6 +999,59 @@ const getStrengthClass = (strength: string) => {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md, 8px);
     color: var(--color-text-muted);
+  }
+
+  .session-slides-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 0.65rem;
+  }
+
+  .session-slide-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--color-nhs-blue, #005eb8);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .session-slide-launch-btn:hover {
+    opacity: 0.9;
+  }
+
+  .session-pdf-refs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .session-pdf-ref-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-surface) 75%, transparent);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .session-pdf-ref-link:hover {
+    border-color: var(--color-nhs-blue, #005eb8);
+    color: var(--color-nhs-blue, #005eb8);
   }
 
   @media (max-width: 991.98px) {

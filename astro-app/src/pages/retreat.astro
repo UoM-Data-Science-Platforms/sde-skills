@@ -4,6 +4,7 @@ import StickyNavigation from '../components/StickyNavigation.astro';
 import '../styles/retreat.css';
 import MiniHero from '../components/MiniHero.astro';
 import Forge26Outcomes from '../components/Forge26Outcomes.astro';
+import ForgeSlidesModal from '../components/ForgeSlidesModal.jsx';
 
 
 const sections = [
@@ -397,6 +398,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
                 <p>
                     Use the search bar and strength filter below to explore specific skills, or select any competency badge to view its full definition and level expectations in the framework.
                 </p>
+                <ForgeSlidesModal base={base} client:load />
             </MiniHero>
 
             <section class="retreat-outcomes-section">
