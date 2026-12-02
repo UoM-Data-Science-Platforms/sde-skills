@@ -1,0 +1,22 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const fallbackTarget = `${base}retreat/?slide=1#learning-objectives-outcomes`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to SDE Forge 2026 Slides…</title>
+    <meta http-equiv="refresh" content={`0;url=${fallbackTarget}`} />
+    <link rel="canonical" href={fallbackTarget} />
+    <script is:inline define:vars={{ base }}>
+      const params = new URLSearchParams(window.location.search);
+      const slide = params.get('slide') || '1';
+      const target = `${base}retreat/?slide=${encodeURIComponent(slide)}#learning-objectives-outcomes`;
+      window.location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href={fallbackTarget}>SDE Forge 2026 Slides</a>…</p>
+  </body>
+</html>
