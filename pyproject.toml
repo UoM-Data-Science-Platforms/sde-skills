@@ -7,7 +7,8 @@ requires-python = ">=3.13"
 license = "MIT"
 authors = [{ name = "EPSRC SkillsHub Team" }]
 dependencies = [
-    "pandas>=2.2.3",
+    "PyYAML>=6.0.2,<7",
+    "jsonschema>=4.23,<5",
 ]
 
 [tool.ruff]
@@ -16,4 +17,4 @@ ignore = []
 line-length = 88
 
 [dependency-groups]
-dev = ["jupyterlab>=4.4.1", "python-dotenv>=1.1.0", "pre-commit>=4.2.0"]
+dev = ["pre-commit>=4.2.0"]
