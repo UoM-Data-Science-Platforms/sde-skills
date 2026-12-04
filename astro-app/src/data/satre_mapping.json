@@ -87,7 +87,7 @@
             {
               "id": "1.2.03",
               "importance": "Recommended",
-              "statement": "You should measure the performance of information governance within the TRE with regular reporting available to your TRE organisation’s management team.",
+              "statement": "You should measure the performance of information governance within the TRE with regular reporting available to your TRE organisation\u2019s management team.",
               "guidance": "This may include reports and dashboards showing security incidents, quality management deviations and audit findings."
             },
             {
@@ -112,7 +112,7 @@
               "id": "1.2.07",
               "importance": "Mandatory",
               "statement": "You must monitor compliance of your suppliers with the terms of the contracts.",
-              "guidance": "This will include monitoring changes in the services and infrastructure being delivered and quality management within the contractor’s organisation.\nThis may be done through formal audit or by monitoring change and quality documentation provided by the supplier."
+              "guidance": "This will include monitoring changes in the services and infrastructure being delivered and quality management within the contractor\u2019s organisation.\nThis may be done through formal audit or by monitoring change and quality documentation provided by the supplier."
             },
             {
               "id": "1.2.08",
@@ -136,7 +136,7 @@
               "id": "1.2.11",
               "importance": "Recommended",
               "statement": "You should collect and maintain quality management data for measuring the effectiveness of a TRE.",
-              "guidance": "Large amounts of data will be produced by elements within the TRE.\nThese data should be analysed with reports and dashboards provided to guide TRE implementer’s improvements and provide re-assurance to data consumers and data subjects."
+              "guidance": "Large amounts of data will be produced by elements within the TRE.\nThese data should be analysed with reports and dashboards provided to guide TRE implementer\u2019s improvements and provide re-assurance to data consumers and data subjects."
             },
             {
               "id": "1.2.12",
@@ -276,8 +276,7 @@
             {
               "id": "1.4.03",
               "importance": "Mandatory",
-              "statement": "You must have checks in place to ensure that changes in regulations are met for a project.",
-              "guidance": ""
+              "statement": "You must have checks in place to ensure that changes in regulations are met for a project."
             },
             {
               "id": "1.4.04",
@@ -444,7 +443,7 @@
               "id": "1.6.05",
               "importance": "Recommended",
               "statement": "You should accept proof of relevant training certifications from trusted third parties.",
-              "guidance": "You might choose to trust certifications provided by known training providers or your institution’s partner organisations."
+              "guidance": "You might choose to trust certifications provided by known training providers or your institution\u2019s partner organisations."
             },
             {
               "id": "1.6.06",
@@ -591,7 +590,7 @@
               "id": "2.1.04",
               "importance": "Recommended",
               "statement": "Your TRE should be accessed via a user interface using commonly available applications.",
-              "guidance": "TREs which allow users to connect from their own devices should not require the installation of any bespoke TRE application on the user’s device.\nIn practice a web browser is the most common way to achieve this."
+              "guidance": "TREs which allow users to connect from their own devices should not require the installation of any bespoke TRE application on the user\u2019s device.\nIn practice a web browser is the most common way to achieve this."
             },
             {
               "id": "2.1.05",
@@ -627,7 +626,7 @@
               "id": "2.1.10",
               "importance": "Mandatory",
               "statement": "Your TRE must provide software applications that are required by the data consumers working in the TRE.",
-              "guidance": "The tools provided will depend on the types of data in the TRE, and the expectations of users of the TRE.\nFor users working in a TRE via a virtual desktop, this may include programming languages such as Python and R, integrated development environments, Jupyter notebooks, office type applications such as word processors and spreadsheets, command line tools, etc.\nTREs with non-desktop interfaces should similarly consider carefully which applications are best suited for the data consumers needs when interacting with the data, for example “point and click” GUI tools for querying a database and generating plots of data.\nThe set of tools should be reviewed regularly to ensure they are up to date."
+              "guidance": "The tools provided will depend on the types of data in the TRE, and the expectations of users of the TRE.\nFor users working in a TRE via a virtual desktop, this may include programming languages such as Python and R, integrated development environments, Jupyter notebooks, office type applications such as word processors and spreadsheets, command line tools, etc.\nTREs with non-desktop interfaces should similarly consider carefully which applications are best suited for the data consumers needs when interacting with the data, for example \u201cpoint and click\u201d GUI tools for querying a database and generating plots of data.\nThe set of tools should be reviewed regularly to ensure they are up to date."
             },
             {
               "id": "2.1.11",
@@ -948,7 +947,7 @@
               "id": "2.4.03",
               "importance": "Recommended",
               "statement": "You should be able to verify whether the configuration is valid.",
-              "guidance": "This might, for instance, involve running your configuration management tool in ‘check’ mode."
+              "guidance": "This might, for instance, involve running your configuration management tool in \u2018check\u2019 mode."
             },
             {
               "id": "2.4.04",
@@ -1055,7 +1054,7 @@
               "id": "2.6.01",
               "importance": "Recommended",
               "statement": "You should keep backups of data and research environments, provided that this is permitted by law.",
-              "guidance": "Keeping backups could help reduce the impact of events like accidental deletion and data corruption on work in a TRE.\nTRE developers may want to consider how different elements such as sensitive input data or users’ workspaces may be backed up, and whether they should be."
+              "guidance": "Keeping backups could help reduce the impact of events like accidental deletion and data corruption on work in a TRE.\nTRE developers may want to consider how different elements such as sensitive input data or users\u2019 workspaces may be backed up, and whether they should be."
             },
             {
               "id": "2.6.02",
@@ -1291,7 +1290,7 @@
         {
           "id": "3.1",
           "name": "Data Lifecycle Management",
-          "requirement": "TREs must govern data across its entire lifecycle — from classification, controlled ingress, and provenance tracking through minimisation, tiered security controls, ML artefact planning, and archival to verifiable deletion and controlled egress.",
+          "requirement": "TREs must govern data across its entire lifecycle \u2014 from classification, controlled ingress, and provenance tracking through minimisation, tiered security controls, ML artefact planning, and archival to verifiable deletion and controlled egress.",
           "requirements": [
             {
               "id": "3.1.01",
@@ -1363,7 +1362,7 @@
               "id": "3.1.12",
               "importance": "Mandatory",
               "statement": "You must, to a reasonable extent, prevent unauthorised data ingress or egress.",
-              "guidance": "Movement of data which has not been subject to information governance processes risks breaking rules and is more likely to result in a data breach.\nHowever, it is difficult to control for every possibility.\nFor example, a user may take pictures of their computer screen to remove data, or use a device presenting as a USB HID keyboard to input large amounts of text.\nAn example of a reasonable measure would be for a remote desktop based TRE to prevent data being copied from a local machine’s clipboard to a workspace."
+              "guidance": "Movement of data which has not been subject to information governance processes risks breaking rules and is more likely to result in a data breach.\nHowever, it is difficult to control for every possibility.\nFor example, a user may take pictures of their computer screen to remove data, or use a device presenting as a USB HID keyboard to input large amounts of text.\nAn example of a reasonable measure would be for a remote desktop based TRE to prevent data being copied from a local machine\u2019s clipboard to a workspace."
             },
             {
               "id": "3.1.13",
@@ -1504,7 +1503,7 @@
             {
               "id": "3.2.03",
               "importance": "Mandatory",
-              "statement": "You must restrict a user’s access to only data required in their work.",
+              "statement": "You must restrict a user\u2019s access to only data required in their work.",
               "guidance": "There is no need to grant an individual access to data they do not require.\nAccess may be assigned in a manner appropriate to a TREs design, for example through roles granted to user accounts or through isolated project workspaces."
             },
             {
@@ -1733,8 +1732,7 @@
             {
               "id": "4.1.02",
               "importance": "Recommended",
-              "statement": "You should regularly test the aspects of your business continuity plan concerning TREs, and have a process in place to iterate the plan if required.",
-              "guidance": ""
+              "statement": "You should regularly test the aspects of your business continuity plan concerning TREs, and have a process in place to iterate the plan if required."
             }
           ],
           "mappings": {
@@ -1938,7 +1936,7 @@
               "id": "4.6.01",
               "importance": "Mandatory",
               "statement": "Your TRE must have a team of Operators in place to support projects working with TREs.",
-              "guidance": "This may be part of your organisation’s IT support team, or separate.\nResponsibility should be clear and stakeholders should easily be able to access support appropriate to their needs."
+              "guidance": "This may be part of your organisation\u2019s IT support team, or separate.\nResponsibility should be clear and stakeholders should easily be able to access support appropriate to their needs."
             }
           ],
           "mappings": {
