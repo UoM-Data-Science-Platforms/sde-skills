@@ -1,11 +1,15 @@
 ---
 import SatreMappingMatrix from '../components/SatreMappingMatrix.jsx';
 import Layout from '../layouts/Layout.astro';
+import CFVersionBadge from '../components/CFVersionBadge.astro';
 ---
 <Layout title="SATRE Mapping — SDE Team Development Hub" currentDomain="satre-mapping">
   <div class="skills-framework">
     <div class="sticky-header">
-      <h1>SATRE Mapping</h1>
+      <div class="sticky-header-row">
+        <h1>SATRE Mapping</h1>
+        <CFVersionBadge />
+      </div>
       <p class="page-description">
         How the SDE RTP Competency Framework subdomains and competencies address each capability of the
         <a href="https://satre-specification.readthedocs.io/en/v2.0.1/" target="_blank" rel="noopener" class="link--accent">Standard Architecture for Trusted Research Environments (SATRE v2.0.1)</a> specification.

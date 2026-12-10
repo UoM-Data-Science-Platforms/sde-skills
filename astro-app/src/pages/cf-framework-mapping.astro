@@ -2,6 +2,7 @@
 import { Content } from '../../data/cf-framework-mapping.md';
 import Layout from '../layouts/Layout.astro';
 import StickyNavigation from '../components/StickyNavigation.astro';
+import CFVersionBadge from '../components/CFVersionBadge.astro';
 
 const sections = [
   {
@@ -38,8 +39,9 @@ const sections = [
 ---
 <Layout title="The SDE RTP Competency Framework Mapping — SDE Team Development Hub" currentDomain="cf-framework-mapping">
   <div class="skills-framework">
-    <div class="sticky-header">
+    <div class="sticky-header sticky-header-row">
       <h1>The SDE RTP Competency Framework Mapping</h1>
+      <CFVersionBadge />
     </div>
     <StickyNavigation sections={sections} />
     <div class="scroll-area" id="scroll-area">

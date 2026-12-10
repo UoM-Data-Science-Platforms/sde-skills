@@ -1,11 +1,13 @@
 ---
 import MappingMatrix from '../components/MappingMatrix.jsx';
 import Layout from '../layouts/Layout.astro';
+import CFVersionBadge from '../components/CFVersionBadge.astro';
 ---
 <Layout title="Mapping Matrix — SDE Team Development Hub" currentDomain="mapping-matrix">
   <div class="skills-framework">
-    <div class="sticky-header">
+    <div class="sticky-header sticky-header-row">
       <h1>Mapping Matrix</h1>
+      <CFVersionBadge />
     </div>
     <div class="scroll-area">
       <MappingMatrix client:load />

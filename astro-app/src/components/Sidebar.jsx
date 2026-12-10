@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle.jsx";
 import { PAGE_COLORS } from "../data/domains.js";
+import frameworkVersion from "../data/frameworkVersion.json";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
@@ -196,6 +197,24 @@ export default function Sidebar({ domains, currentDomain, children }) {
 
         <div className="sidebar-footer p-3">
           {children}
+          <a
+            href={`${base}cf-overview/#cite`}
+            className="d-flex align-items-center justify-content-between text-decoration-none mb-2 px-2 py-1"
+            style={{
+              fontSize: '0.72rem',
+              color: 'var(--color-text-muted)',
+              borderRadius: 'var(--radius-sm)',
+              border: '1px solid var(--color-border)',
+              background: 'color-mix(in srgb, var(--color-surface) 70%, transparent)',
+            }}
+            onClick={close}
+            title="View Competency Framework version and citation details"
+          >
+            <span>Framework version</span>
+            <span style={{ fontWeight: 700, color: 'var(--color-heading)' }}>
+              v{frameworkVersion.version}
+            </span>
+          </a>
           <ThemeToggle />
         </div>
       </div>

@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "The SDE RTP Competency Framework"
+message: "If you use or reference The SDE RTP Competency Framework in a publication, please cite it using the metadata from this file."
+type: dataset
+version: "1.0.0"
+date-released: "2026-12-07"
+license: MIT
+url: "https://sdertp.org/cf-overview/"
+repository-code: "https://github.com/UoM-Data-Science-Platforms/sde-skills"
+keywords:
+  - Secure Data Environments
+  - Trusted Research Environments
+  - Research Technical Professionals
+  - Competency Framework
+  - Careers Framework
+  - SATRE
+  - Five Safes
+# Note: Adjust author list, order, and ORCIDs as needed before cutting a release.
+authors:
+  - name: "SDE Team Development Hub"
+  - given-names: "Philip"
+    family-names: "Couch"
+    affiliation: "The University of Manchester"
+  - given-names: "Gary"
+    family-names: "Leeming"
+    affiliation: "University of Liverpool"
+  - given-names: "Vishnu"
+    family-names: "Chandrabalan"
+    affiliation: "Lancashire and South Cumbria Secure Data Environment"
+# Once a Zenodo DOI is minted for a release, you can add:
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.XXXXXXX"

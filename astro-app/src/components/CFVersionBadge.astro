@@ -1,0 +1,13 @@
+---
+import frameworkVersion from '../data/frameworkVersion.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<a
+  href={`${base}cf-overview/#cite`}
+  class="cf-version-badge"
+  title={`Released ${frameworkVersion.releaseDate} (${frameworkVersion.tag})`}
+>
+  <span>Version {frameworkVersion.version}</span>
+</a>

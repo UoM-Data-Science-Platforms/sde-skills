@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CFVersionBadge from '../components/CFVersionBadge.astro';
 
 const ISSUE_STEPS = [
   { text: 'Navigate to the <a href="https://github.com/UoM-Data-Science-Platforms/sde-skills" target="_blank" rel="noreferrer">GitHub repository</a> for this project.' },
@@ -36,8 +37,9 @@ const GUIDELINES = [
 <Layout title="Contributing — SDE Team Development Hub" currentDomain="contributing">
   <div class="skills-framework">
 
-    <div class="sticky-header">
+    <div class="sticky-header sticky-header-row">
       <h1>Contributing</h1>
+      <CFVersionBadge />
     </div>
 
     <div class="scroll-area">

@@ -1,0 +1,54 @@
+name: Release Competency Framework
+
+on:
+  push:
+    tags:
+      - 'cf-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --locked --all-extras --dev
+
+      - name: Validate YAML and run tests
+        run: |
+          uv run python scripts/validate_yml.py
+          uv run python -m unittest discover -s scripts -p 'test_validate_yml.py'
+
+      - name: Build merged competency framework data
+        run: uv run python scripts/build_data.py
+
+      - name: Package framework snapshot
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          STAGE_DIR="sde-rtp-competency-framework-${TAG_NAME}"
+          mkdir -p "${STAGE_DIR}/data"
+          cp astro-app/public/data/safe_*.yaml "${STAGE_DIR}/data/"
+          cp astro-app/public/data/skills_index.yaml "${STAGE_DIR}/data/"
+          cp astro-app/public/data/satre_mapping.yaml "${STAGE_DIR}/data/"
+          cp CITATION.cff LICENSE README.md "${STAGE_DIR}/"
+          tar -czf "${STAGE_DIR}.tar.gz" "${STAGE_DIR}"
+          zip -r "${STAGE_DIR}.zip" "${STAGE_DIR}"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "SDE RTP Competency Framework ${GITHUB_REF_NAME}"
+          generate_release_notes: true
+          files: |
+            sde-rtp-competency-framework-${{ github.ref_name }}.tar.gz
+            sde-rtp-competency-framework-${{ github.ref_name }}.zip

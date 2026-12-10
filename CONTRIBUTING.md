@@ -61,6 +61,24 @@ Qualification lists may be empty: no particular certificate is required as a pro
 for competence. New AI entries have all three supporting levels; products and
 qualifications are illustrative, with source URLs and review dates in their text.
 
+## Versioning & Citing the Competency Framework
+
+To tag a citable release of the Competency Framework (for publications or grant outputs):
+
+1. Update `CITATION.cff` and `astro-app/src/data/frameworkVersion.json` using the helper script:
+   ```bash
+   python scripts/tag_framework_version.py 1.0.0
+   ```
+   (Optionally pass `--date YYYY-MM-DD` or `--doi <zenodo-doi>`.)
+2. Commit the updated metadata, create an annotated `cf-v*` tag, and push both to `main`:
+   ```bash
+   git add CITATION.cff astro-app/src/data/frameworkVersion.json
+   git commit -m "chore: release competency framework cf-v1.0.0"
+   git tag -a cf-v1.0.0 -m "SDE RTP Competency Framework cf-v1.0.0"
+   git push origin main cf-v1.0.0
+   ```
+3. Pushing a `cf-v*` tag triggers `.github/workflows/release-framework.yml`, which validates the YAML, builds the merged framework data, and creates a GitHub Release with downloadable `.tar.gz` and `.zip` snapshots (and triggers Zenodo DOI minting if Zenodo GitHub integration is enabled).
+
 ## Submitting a Pull Request
 
 1. Fork the repository and create a new branch for your changes.

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import yaml from 'js-yaml';
 import { DOMAINS, DOMAIN_COLORS } from '../data/domains.js';
+import CFVersionBadge from './CFVersionBadge.jsx';
 
 const DOMAIN_SLUGS = DOMAINS.map(d => d.id);
 
@@ -71,8 +72,9 @@ export default function FrameworkContents() {
 
   return (
     <div className="skills-framework">
-      <div className="sticky-header">
+      <div className="sticky-header sticky-header-row">
         <h1>Framework Contents</h1>
+        <CFVersionBadge />
       </div>
       <nav className="sticky-nav" role="navigation" aria-label="Page sections">
         <ul className="nav nav-tabs sticky-nav-top" role="tablist">

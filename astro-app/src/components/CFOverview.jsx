@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { SATRE_PILLARS, SUBDOMAINS, DOMAINS as SATRE_DOMAINS } from '../data/satreMapping.js';
 import { DOMAIN_COLORS } from '../data/domains.js';
+import frameworkVersion from '../data/frameworkVersion.json';
+import CFVersionBadge from './CFVersionBadge.jsx';
 
 // domainId -> array of its subdomain IDs
 const DOMAIN_SUB_IDS = Object.fromEntries(
@@ -224,11 +226,13 @@ const SECTIONS = [
   { id: 'domains', label: 'Domains' },
   { id: 'standards-alignment', label: 'Alignment' },
   { id: 'applications', label: 'Applications' },
+  { id: 'cite', label: 'How to Cite' },
 ];
 
 export default function CFOverview() {
   const [activeSection, setActiveSection] = useState('introduction');
   const [alignTab, setAlignTab] = useState('five-safes');
+  const [copiedField, setCopiedField] = useState(null);
   const scrollRef = useRef(null);
   const sectionRefs = useRef({});
 
@@ -282,6 +286,27 @@ export default function CFOverview() {
 
   const secRef = (id) => (el) => { if (el) sectionRefs.current[id] = el; };
 
+  const releaseYear = frameworkVersion.releaseDate.slice(0, 4);
+  const releaseUrl = `${frameworkVersion.repository}/releases/tag/${frameworkVersion.tag}`;
+  const plainCitation = `SDE Team Development Hub (${releaseYear}). The SDE RTP Competency Framework (Version ${frameworkVersion.version}, tag ${frameworkVersion.tag}). ${frameworkVersion.doi ? `https://doi.org/${frameworkVersion.doi}` : releaseUrl}`;
+  const bibtexCitation = `@misc{sde_rtp_competency_framework_${frameworkVersion.version.replace(/[^0-9A-Za-z]+/g, '_')},
+  author       = {{SDE Team Development Hub}},
+  title        = {{The SDE RTP Competency Framework}},
+  year         = {${releaseYear}},
+  version      = {${frameworkVersion.version}},
+  howpublished = {GitHub Release (${frameworkVersion.tag})},
+  url          = {${releaseUrl}}${frameworkVersion.doi ? `,\n  doi          = {${frameworkVersion.doi}}` : ''}
+}`;
+
+  const copyText = (field, text) => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        setCopiedField(field);
+        setTimeout(() => setCopiedField(null), 2000);
+      });
+    }
+  };
+
   // Build flat row array for summary matrix (avoids invalid DOM from fragments in tbody)
   const satreSummaryRows = [];
   SATRE_PILLARS.forEach(pillar => {
@@ -332,8 +357,9 @@ export default function CFOverview() {
   return (
     <div className="skills-framework">
       {/* Sticky header */}
-      <div className="sticky-header">
+      <div className="sticky-header sticky-header-row">
         <h1>The SDE RTP Competency Framework Overview</h1>
+        <CFVersionBadge onClick={(e) => { e.preventDefault(); scrollTo('cite'); }} />
       </div>
 
       {/* Sticky subnav */}
@@ -703,6 +729,101 @@ export default function CFOverview() {
                 </div>
               );
             })}
+          </div>
+        </div>
+
+        {/* ── 6. How to Cite ── */}
+        <div ref={secRef('cite')} className="subdomain-section" style={{ paddingBottom: 'var(--space-xl)' }}>
+          <h2 className="subdomain-title is-visible" style={{ marginTop: 'var(--space-sm)' }} id="cite">Version &amp; How to Cite</h2>
+          <p className="subdomain-description">
+            Reference a tagged release of the competency framework in publications, grant reports, and documentation.
+          </p>
+
+          <div className="competency-card is-visible" style={{ padding: 'var(--space-lg)' }}>
+            <div className="d-flex flex-wrap align-items-center gap-3 mb-3" style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)' }}>
+              <span>
+                <strong style={{ color: 'var(--color-heading)' }}>Version:</strong> v{frameworkVersion.version}
+              </span>
+              <span>
+                <strong style={{ color: 'var(--color-heading)' }}>Release Tag:</strong> <code>{frameworkVersion.tag}</code>
+              </span>
+              <span>
+                <strong style={{ color: 'var(--color-heading)' }}>Released:</strong> {frameworkVersion.releaseDate}
+              </span>
+              <span>
+                <strong style={{ color: 'var(--color-heading)' }}>License:</strong> MIT
+              </span>
+              {frameworkVersion.doi && (
+                <span>
+                  <strong style={{ color: 'var(--color-heading)' }}>DOI:</strong>{' '}
+                  <a href={`https://doi.org/${frameworkVersion.doi}`} target="_blank" rel="noopener noreferrer" style={{ color }}>
+                    {frameworkVersion.doi}
+                  </a>
+                </span>
+              )}
+            </div>
+
+            <div className="mb-3">
+              <div className="d-flex align-items-center justify-content-between mb-1">
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--color-text-muted)' }}>
+                  Suggested Citation
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => copyText('plain', plainCitation)}
+                  style={{
+                    fontSize: '0.72rem',
+                    padding: '2px 10px',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--color-border)',
+                    color: 'var(--color-text)',
+                  }}
+                >
+                  {copiedField === 'plain' ? 'Copied' : 'Copy'}
+                </button>
+              </div>
+              <p style={{ fontSize: '0.85rem', color: 'var(--color-text)', margin: 0, padding: 'var(--space-sm) var(--space-md)', borderRadius: 'var(--radius-sm)', background: 'color-mix(in srgb, var(--color-text) 4%, transparent)', border: '1px solid var(--color-border)' }}>
+                {plainCitation}
+              </p>
+            </div>
+
+            <div className="mb-3">
+              <div className="d-flex align-items-center justify-content-between mb-1">
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--color-text-muted)' }}>
+                  BibTeX
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => copyText('bibtex', bibtexCitation)}
+                  style={{
+                    fontSize: '0.72rem',
+                    padding: '2px 10px',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--color-border)',
+                    color: 'var(--color-text)',
+                  }}
+                >
+                  {copiedField === 'bibtex' ? 'Copied' : 'Copy'}
+                </button>
+              </div>
+              <pre style={{ fontSize: '0.78rem', color: 'var(--color-text)', margin: 0, padding: 'var(--space-sm) var(--space-md)', borderRadius: 'var(--radius-sm)', background: 'color-mix(in srgb, var(--color-text) 4%, transparent)', border: '1px solid var(--color-border)', overflowX: 'auto' }}>
+                {bibtexCitation}
+              </pre>
+            </div>
+
+            <div className="d-flex flex-wrap gap-3" style={{ fontSize: '0.8rem' }}>
+              <a href={releaseUrl} target="_blank" rel="noopener noreferrer" style={{ color }}>
+                GitHub Release ({frameworkVersion.tag}) →
+              </a>
+              <a href={`${frameworkVersion.repository}/blob/main/CITATION.cff`} target="_blank" rel="noopener noreferrer" style={{ color }}>
+                View CITATION.cff →
+              </a>
+              <a href={`${frameworkVersion.repository}/releases`} target="_blank" rel="noopener noreferrer" style={{ color }}>
+                All Framework Releases →
+              </a>
+            </div>
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import yaml from 'js-yaml';
+import CFVersionBadge from './CFVersionBadge.jsx';
 
 function CollapsibleSection({ title, defaultOpen = false, children }) {
   const [open, setOpen] = React.useState(defaultOpen);
@@ -426,8 +427,9 @@ export default function SkillsFramework() {
   return (
     <div className="skills-framework" ref={frameworkRef}>
       {/* Sticky domain header */}
-      <div className="sticky-header" onClick={handleDomainClick}>
+      <div className="sticky-header sticky-header-row" onClick={handleDomainClick}>
         <h1>{domainNumber} {data.domain.name}</h1>
+        <CFVersionBadge />
       </div>
 
       {/* Sticky subdomain / competency nav */}
