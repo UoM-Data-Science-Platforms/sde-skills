@@ -1,0 +1,162 @@
+---
+interface Cohort {
+  count: string;
+  label: string;
+  context: string;
+  cta: string;
+  href: string;
+}
+
+interface Props {
+  impact: {
+    totalBadge: string;
+    subtitle: string;
+    cohorts: Cohort[];
+  };
+  base: string;
+}
+
+const { impact, base } = Astro.props;
+const resolveHref = (href: string) => (href.startsWith('#') ? href : `${base}${href}`);
+---
+
+<div class="training-impact" aria-label="People trained and supported">
+  <div class="training-impact-header">
+    <span class="training-impact-total">{impact.totalBadge}</span>
+    <span class="training-impact-subtitle">{impact.subtitle}</span>
+  </div>
+
+  <div class="training-impact-grid">
+    {impact.cohorts.map((cohort) => (
+      <a class="impact-tile glass--soft" href={resolveHref(cohort.href)}>
+        <span class="impact-count">{cohort.count}</span>
+        <span class="impact-accent-bar" aria-hidden="true"></span>
+        <span class="impact-label">{cohort.label}</span>
+        <span class="impact-context">{cohort.context}</span>
+        <span class="impact-cta">{cohort.cta} →</span>
+      </a>
+    ))}
+  </div>
+</div>
+
+<style>
+  .training-impact {
+    width: 100%;
+    max-width: var(--content-max-width);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+  }
+
+  .training-impact-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .training-impact-total {
+    display: inline-flex;
+    align-items: center;
+    background: var(--color-deep-blue);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.02em;
+  }
+
+  .training-impact-subtitle {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  .training-impact-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  .impact-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: var(--space-lg);
+    border-radius: 16px;
+    text-decoration: none;
+    background: color-mix(in srgb, var(--color-mix-base) 68%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .impact-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .impact-count {
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-heading);
+    letter-spacing: -0.02em;
+  }
+
+  .impact-accent-bar {
+    width: 32px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-nhs-blue);
+    margin: 0.15rem 0;
+  }
+
+  .impact-label {
+    font-family: var(--font-heading);
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-heading);
+  }
+
+  .impact-context {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--color-text-muted);
+    flex: 1;
+  }
+
+  .impact-cta {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-nhs-blue);
+    margin-top: 0.25rem;
+    transition: transform var(--transition-fast);
+  }
+
+  .impact-tile:hover .impact-cta {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 1199.98px) {
+    .training-impact-grid {
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .training-impact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .impact-tile:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

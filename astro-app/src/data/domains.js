@@ -40,6 +40,7 @@ export const PAGE_COLORS = {
   'student-projects': ACCENT,
   'meet-the-team': ACCENT,
   'rtp-placements': ACCENT,
+  'outputs': ACCENT,
 };
 
 /**
