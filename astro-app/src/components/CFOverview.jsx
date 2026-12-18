@@ -226,7 +226,7 @@ const SECTIONS = [
   { id: 'domains', label: 'Domains' },
   { id: 'standards-alignment', label: 'Alignment' },
   { id: 'applications', label: 'Applications' },
-  { id: 'cite', label: 'How to Cite' },
+  // { id: 'cite', label: 'How to Cite' },
 ];
 
 export default function CFOverview() {
@@ -359,7 +359,7 @@ export default function CFOverview() {
       {/* Sticky header */}
       <div className="sticky-header sticky-header-row">
         <h1>The SDE RTP Competency Framework Overview</h1>
-        <CFVersionBadge onClick={(e) => { e.preventDefault(); scrollTo('cite'); }} />
+        <CFVersionBadge />
       </div>
 
       {/* Sticky subnav */}
@@ -732,7 +732,7 @@ export default function CFOverview() {
           </div>
         </div>
 
-        {/* ── 6. How to Cite ── */}
+        {/* ── 6. How to Cite (temporarily commented out) ──
         <div ref={secRef('cite')} className="subdomain-section" style={{ paddingBottom: 'var(--space-xl)' }}>
           <h2 className="subdomain-title is-visible" style={{ marginTop: 'var(--space-sm)' }} id="cite">Version &amp; How to Cite</h2>
           <p className="subdomain-description">
@@ -826,6 +826,7 @@ export default function CFOverview() {
             </div>
           </div>
         </div>
+        */}
 
       </div>
     </div>

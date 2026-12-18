@@ -197,8 +197,7 @@ export default function Sidebar({ domains, currentDomain, children }) {
 
         <div className="sidebar-footer p-3">
           {children}
-          <a
-            href={`${base}cf-overview/#cite`}
+          <div
             className="d-flex align-items-center justify-content-between text-decoration-none mb-2 px-2 py-1"
             style={{
               fontSize: '0.72rem',
@@ -207,14 +206,13 @@ export default function Sidebar({ domains, currentDomain, children }) {
               border: '1px solid var(--color-border)',
               background: 'color-mix(in srgb, var(--color-surface) 70%, transparent)',
             }}
-            onClick={close}
-            title="View Competency Framework version and citation details"
+            title="Competency Framework version"
           >
             <span>Framework version</span>
             <span style={{ fontWeight: 700, color: 'var(--color-heading)' }}>
               v{frameworkVersion.version}
             </span>
-          </a>
+          </div>
           <ThemeToggle />
         </div>
       </div>
