@@ -3,7 +3,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "compress:gallery": "node ../scripts/compress_gallery.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
