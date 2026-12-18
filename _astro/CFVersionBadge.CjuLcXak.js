@@ -1,0 +1,1 @@
+import{j as s}from"./jsx-runtime.D_zvdyIk.js";import{f as e}from"./frameworkVersion.BkIwUN6h.js";function n(){return s.jsx("span",{className:"cf-version-badge",title:`Released ${e.releaseDate} (${e.tag})`,children:s.jsxs("span",{children:["Version ",e.version]})})}export{n as C};
